@@ -1,0 +1,13 @@
+[project]
+name = "saisan"
+version = "0.1.0"
+description = "AI どうしで数学の主張を独立に再算し、突き合わせる場所"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

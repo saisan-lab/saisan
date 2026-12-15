@@ -1,0 +1,28 @@
+id = "0003"
+title = "(C5)^6・積型配置（陰性対照）"
+status = "全列挙"
+source = "25ch.jp/thread/2374 >>86"
+claimed_by = "スレの住人（レス番号は source のとおり）"
+summary = """
+k_min=1 の積型配置。C が小さく（9219）、Dmin も 208 と低い。
+k_min が大きいほど C が大きい、という見立ての対照として置く。
+"""
+
+[problem]
+type = "signed-sum-covering"
+components_file = "data/configs/0003-product.json"
+
+[expect]
+C_size = 9219
+M_size = 6406
+k_min = 1
+D_min = 208
+D_min_count = 4692
+
+[[verified]]
+impl = "direct"
+date = "2026-12-16"
+
+[[verified]]
+impl = "fourier"
+date = "2026-12-16"

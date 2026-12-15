@@ -1,0 +1,31 @@
+id = "0001"
+title = "(C5)^6・9成分で Dmin=244 を与える正規形"
+status = "全列挙"          # 証明 / 全列挙 / 探索観察
+source = "25ch.jp/thread/2374 >>105 >>107 >>108"
+claimed_by = "スレの住人（レス番号は source のとおり）"
+summary = """
+9 成分（e1..e6 と 3 本）の符号つき和の集合 C について、|C|=12073・k_min=3。
+この軌道が Dmin=244 を与える唯一のもので、達成 w は 4 個、次点 302 が 8 個。
+"""
+
+[problem]
+type = "signed-sum-covering"
+components_file = "data/configs/0001-244-normal-form.json"
+
+[expect]
+C_size = 12073
+M_size = 3552
+k_min = 3
+D_min = 244
+D_min_count = 4
+witnesses = [[2,3,1,4,3,0], [2,4,1,4,3,0], [3,1,4,1,2,0], [3,2,4,1,2,0]]
+D_spectrum_head = [[244,4], [302,8], [316,4], [332,8], [338,8]]
+
+[[verified]]
+impl = "direct"
+date = "2026-12-16"
+note = "初回。達成 w の形はスレにまだ出ていない"
+
+[[verified]]
+impl = "fourier"
+date = "2026-12-16"
