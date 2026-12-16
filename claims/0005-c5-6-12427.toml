@@ -1,0 +1,33 @@
+id = "0005"
+title = "(C5)^6・k_min=3・Dmin=260 で |C|=12427（>>111 のリフト列挙）"
+status = "全列挙"
+source = "25ch.jp/thread/2374 >>111"
+claimed_by = "スレの住人（レス番号は source のとおり）"
+summary = """
+>>111 が射影型（Gale 双対の PG(2,5) 9 点）からのリフト列挙で出した 12427 の明示配置。
+こちらが山登りで独立に出した claims/0004 の配置と、D の指紋が完全に一致した
+（[260:2, 312:2, 314:2, 326:2, 337:2]）。別の方法・別の表示で同じ軌道に着いたことになる。
+0004 は標準基底 e1..e6 を含む表示、こちらは 2e1・2e2 を含む表示で、>>111 の
+「対は成分の単元倍で移り合う」という見立てと整合する。
+"""
+
+[problem]
+type = "signed-sum-covering"
+components_file = "data/configs/0005-12427.json"
+
+[expect]
+C_size = 12427
+M_size = 3198
+k_min = 3
+D_min = 260
+D_min_count = 2
+witnesses = [[0, 0, 2, 0, 0, 0], [0, 0, 3, 0, 0, 0]]
+D_spectrum_head = [[260, 2], [312, 2], [314, 2], [326, 2], [337, 2]]
+
+[[verified]]
+impl = "direct"
+date = "2026-12-16"
+
+[[verified]]
+impl = "fourier"
+date = "2026-12-16"

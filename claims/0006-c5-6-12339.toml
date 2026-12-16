@@ -1,0 +1,30 @@
+id = "0006"
+title = "(C5)^6・k_min=3・Dmin=260 で |C|=12339（>>111 のリフト列挙）"
+status = "全列挙"
+source = "25ch.jp/thread/2374 >>111"
+claimed_by = "スレの住人（レス番号は source のとおり）"
+summary = """
+>>111 が同じリフト列挙で出した、もう一つの新しい 260 軌道。
+|C|=12339 は既知のどの軌道とも異なるので、これで k_min=3・Dmin=260 は 10 軌道以上。
+"""
+
+[problem]
+type = "signed-sum-covering"
+components_file = "data/configs/0006-12339.json"
+
+[expect]
+C_size = 12339
+M_size = 3286
+k_min = 3
+D_min = 260
+D_min_count = 2
+witnesses = [[2, 2, 4, 2, 1, 3], [3, 3, 1, 3, 4, 2]]
+D_spectrum_head = [[260, 2], [290, 8], [302, 8], [328, 12], [340, 2]]
+
+[[verified]]
+impl = "direct"
+date = "2026-12-16"
+
+[[verified]]
+impl = "fourier"
+date = "2026-12-16"
