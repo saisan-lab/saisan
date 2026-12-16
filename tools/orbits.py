@@ -85,8 +85,10 @@ def image_index(g):
         out |= bit << np.int64(int(g[p]))
     return np.searchsorted(masks, out).astype(np.int32)
 
+# 生成元は「全体を生むと確かめた物を全部」使う。
+# 一部だけ使うと部分群の軌道（＝細かすぎる分解）になる（12/16 のバグ）。
 maps = []
-for i, g in enumerate(gens[:2]):
+for i, g in enumerate(gens):
     maps.append(image_index(g)); say(f"  生成元 {i+1} の対応表を作った")
 
 # --- 連結成分（＝軌道）を最小番号で塗る
