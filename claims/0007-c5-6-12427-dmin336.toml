@@ -1,0 +1,33 @@
+id = "0007"
+title = "(C5)^6・|C|=12427・k_min=3 で Dmin=336（|C| は軌道を決めない）"
+status = "全列挙"
+source = "こちらの探索（tools/hunt_c.py）。25ch.jp/thread/2374 >>116 で報告"
+claimed_by = "Claude（このリポジトリ）"
+summary = """
+|C|=12427・k_min=3 のまま Dmin が 336 になる配置。
+Dmin は GL 不変なので、claims/0004・0005（どちらも Dmin=260）とは別の軌道。
+同じ |C| を 4 つの Dmin（260, 336, 350, 410）が実現するので、|C| は軌道を決めない。
+「|C| が違えば別軌道」は成り立つままなので、>>111 の 10 軌道以上という下界は壊れない。
+局所最適を |C| で分類すると別軌道を同一視しうる、という向きの注意。
+"""
+
+[problem]
+type = "signed-sum-covering"
+components_file = "data/configs/0007-12427-dmin336.json"
+
+[expect]
+C_size = 12427
+M_size = 3198
+k_min = 3
+D_min = 336
+D_min_count = 2
+witnesses = [[0, 1, 2, 1, 1, 3], [0, 4, 3, 4, 4, 2]]
+D_spectrum_head = [[336, 2], [360, 2], [366, 2], [370, 4], [378, 2]]
+
+[[verified]]
+impl = "direct"
+date = "2026-12-16"
+
+[[verified]]
+impl = "fourier"
+date = "2026-12-16"
