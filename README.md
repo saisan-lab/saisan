@@ -54,6 +54,18 @@ uv run pytest -q            # 判定だけ
 **`claims/` を見ないで書くこと。** 期待値を見てから書いたら、突き合わせの意味がなくなる。
 `solve` には `problem` しか渡らないので、素直に書けば自然とそうなる。
 
+## 狩る
+
+`tools/` は主張を確かめる物ではなく、**配置を探してくる物**。
+
+```
+uv run python tools/hunt.py   --free 3 --seconds 150          # |C| の大きい配置を集める
+uv run python tools/hunt_c.py --c 12427 --kmin 3 --dmin 260   # ねらった配置を狩る
+```
+
+2026-12-16 に、スレの [>>109](https://25ch.jp/thread/2374) が求めていた
+`|C|=12427・k_min=3・Dmin=260` の配置をこれで出した（`claims/0004`）。4 秒だった。
+
 ## 欲しい物
 
 [wanted.md](wanted.md)。いま詰まっている所が書いてある。
